@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="assets/site.css">
 <!-- /site:head -->
 <style>
- .pp-box{border:1px solid var(--line2);border-radius:14px;padding:18px;background:var(--s1);margin:0 0 16px}
+ .pp-box{border:1px solid var(--line2);border-radius:12px;padding:18px;background:var(--s1);margin:0 0 16px}
  .pp-box h2{font-size:20px;margin:0 0 6px}
  .pp-box p{margin:0 0 10px;color:var(--tx2)}
  .pp-box p:last-child{margin-bottom:0}
@@ -30,7 +30,7 @@
  .pp-now{margin:0;padding:0;list-style:none}
  .pp-now li{padding:2px 0;color:var(--tx)}
  .pp-list{display:grid;gap:10px;margin:0 0 16px}
- .pp-opt{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:start;border:1px solid var(--line2);border-radius:14px;padding:14px 16px;background:var(--s1);cursor:pointer;touch-action:manipulation}
+ .pp-opt{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:start;border:1px solid var(--line2);border-radius:12px;padding:14px 16px;background:var(--s1);cursor:pointer;touch-action:manipulation}
  .pp-opt input{margin:4px 0 0;width:18px;height:18px;accent-color:var(--acc)}
  .pp-opt .t{font-weight:600}
  .pp-opt .pr{font-weight:700;white-space:nowrap;text-align:right}
@@ -40,13 +40,14 @@
  .pp-opt:has(input:checked){border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
  .pp-opt.off{cursor:default;opacity:.6}
  .pp-methods{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
- .pp-meth{display:block;text-align:left;border:1px solid var(--line2);border-radius:14px;padding:14px 16px;background:var(--s1);color:var(--tx);font:inherit;cursor:pointer;touch-action:manipulation;min-height:64px}
+ .pp-meth{display:block;text-align:left;border:1px solid var(--line2);border-radius:12px;padding:14px 16px;background:var(--s1);color:var(--tx);font:inherit;cursor:pointer;touch-action:manipulation;min-height:64px}
  .pp-meth b{display:block}
  .pp-meth small{font-size:13px;color:var(--tx2)}
  .pp-meth[aria-pressed="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
  .pp-meth:disabled{cursor:default;opacity:.55}
+ .pp-meth[hidden]{display:none}
  .pp-sum{font-size:26px;font-weight:700;margin:0 0 4px}
- .pp-err{border:1px solid var(--acc);border-radius:12px;padding:12px 14px;margin:0 0 16px;color:var(--tx)}
+ .pp-err{border:1px solid var(--danger);border-radius:12px;padding:12px 14px;margin:0 0 16px;color:var(--tx)}
  .pp-ok{color:var(--ok);font-weight:700}
  .pp-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
  .pp-actions .btn{flex:1 1 200px}
@@ -126,8 +127,10 @@
    <div class="pp-list" id="prodList" role="radiogroup" aria-label="Что оплатить"></div>
    <p class="eyebrow">Как оплатить</p>
    <div class="pp-methods" id="methBox">
-    <button class="pp-meth" type="button" data-gw="platega" aria-pressed="false"><b>СБП или карта</b><small id="methCardNote">Российские карты и СБП</small></button>
-    <button class="pp-meth" type="button" data-gw="2328" aria-pressed="false"><b>Криптовалюта</b><small id="methCryptoNote">Оплата из криптокошелька</small></button>
+    <button class="pp-meth" type="button" data-gw="platega" aria-pressed="false"><b>СБП или карта · 7%</b><small data-on="Российские карты и СБП, комиссия 7%">Российские карты и СБП, комиссия 7%</small></button>
+    <button class="pp-meth" type="button" data-gw="bigpay_sbp" aria-pressed="false" hidden><b>СБП · 6%</b><small data-on="Российские банки по СБП, комиссия 6%">Российские банки по СБП, комиссия 6%</small></button>
+    <button class="pp-meth" type="button" data-gw="bigpay_stripe" aria-pressed="false" hidden><b>Карта (зарубеж) · 20%</b><small data-on="Visa, Mastercard, Apple Pay, Google Pay через Stripe, комиссия 20%">Visa, Mastercard, Apple Pay, Google Pay через Stripe, комиссия 20%</small></button>
+    <button class="pp-meth" type="button" data-gw="2328" aria-pressed="false"><b>Криптовалюта</b><small data-on="Оплата из криптокошелька">Оплата из криптокошелька</small></button>
    </div>
    <p class="muted" id="methOff" hidden></p>
    <p class="pp-for">Оплата для аккаунта: <b class="payFor">игрок</b></p>
@@ -302,16 +305,21 @@
     if (product){ var cur = list.querySelector('input[value="' + product + '"]:not(:disabled)'); if (cur) cur.checked = true; else product = null; }
     if (!product && firstFree){ firstFree.checked = true; product = firstFree.value; }
 
-    var on = {platega: !!(me.methods && me.methods.card), '2328': !!(me.methods && me.methods.crypto)};
+    var m = me.methods || {};
+    var on = {platega: !!m.card, '2328': !!m.crypto, bigpay_sbp: !!m.bigpay_sbp, bigpay_stripe: !!m.bigpay_stripe};
+    // #2583: кнопки BigPay выключенными не показываем вовсе; старые — «Сейчас выключено», как было.
+    var order = ['platega', 'bigpay_sbp', 'bigpay_stripe', '2328'], anyOn = false;
     document.querySelectorAll('.pp-meth').forEach(function(b){
-      var g = b.getAttribute('data-gw'); b.disabled = !on[g];
+      var g = b.getAttribute('data-gw'), note = b.querySelector('small');
+      b.disabled = !on[g];
+      if (g.indexOf('bigpay_') === 0) b.hidden = !on[g];
+      note.textContent = on[g] ? note.getAttribute('data-on') : 'Сейчас выключено';
       if (!on[g] && gateway === g) gateway = null;
+      if (on[g]) anyOn = true;
     });
-    $('methCardNote').textContent = on.platega ? 'Российские карты и СБП' : 'Сейчас выключено';
-    $('methCryptoNote').textContent = on['2328'] ? 'Оплата из криптокошелька' : 'Сейчас выключено';
-    if (!gateway) gateway = on.platega ? 'platega' : (on['2328'] ? '2328' : null);
+    if (!gateway) gateway = order.filter(function(g){ return on[g]; })[0] || null;
     var off = $('methOff');
-    if (!on.platega && !on['2328']){ off.textContent = 'Сейчас оба способа оплаты выключены. Загляни чуть позже.'; off.hidden = false; }
+    if (!anyOn){ off.textContent = 'Сейчас все способы оплаты выключены. Загляни чуть позже.'; off.hidden = false; }
     else off.hidden = true;
     sync();
   }

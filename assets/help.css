@@ -68,13 +68,13 @@ body.hc{line-height:1.6}
 .hc-pn a small{display:block;color:var(--tx3);font-size:12px}
 .hc-pn a.n{text-align:right}
 .hc-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:18px 0}
-.hc-card{border:1px solid var(--line2);border-radius:14px;padding:14px 16px;background:var(--s1)}
+.hc-card{border:1px solid var(--line2);border-radius:12px;padding:14px 16px;background:var(--s1)}
 .hc-card h2{margin:0 0 6px;font-size:17px;padding:0;border:0}
 .hc-card h2 a{text-decoration:none}
 .hc-card a{display:block;text-decoration:none;color:var(--tx2);font-size:14px;padding:3px 0}
 .hc-card .more{color:var(--acc);font-size:13px}
 .hc-group{font-size:15px;color:var(--tx3);text-transform:uppercase;letter-spacing:.05em;margin:24px 0 6px}
-.hc-list{border:1px solid var(--line2);border-radius:14px;padding:4px 16px;background:var(--s1)}
+.hc-list{border:1px solid var(--line2);border-radius:12px;padding:4px 16px;background:var(--s1)}
 .hc-list a{display:block;padding:9px 0;border-top:1px solid var(--line);font-size:15.5px;text-decoration:none}
 .hc-list a:first-child{border-top:0}
 .hc-list small{display:block;color:var(--tx2);font-size:13px;line-height:1.45}

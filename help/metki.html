@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Метки · Справочник Limerence</title>
+<meta name="description" content="Метки (макросы) — это короткие подстановки в двойных фигурных скобках, например {{user}} или {{location}} . Прямо перед отправкой запроса модели Limerence…">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://limerence-ai.com/help/metki.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0C0C0E">
+<script>(function(){try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);document.documentElement.classList.add('js');var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#FAFAF9':'#0C0C0E';}catch(e){document.documentElement.setAttribute('data-theme','dark');document.documentElement.classList.add('js');}})();</script>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/help.css">
+</head>
+<body class="hc" data-base="/">
+<header class="hc-head">
+  <button class="hc-menu" id="hcMenu" type="button" aria-label="Разделы справочника">☰</button>
+  <a class="hc-brand" href="index.html"><svg viewBox="0 0 356 301" aria-hidden="true"><polygon class="h" points="56,.5 96,.5 178,82.5 260,.5 300,.5 356,56.5 356,122 178,300 0,122 0,56.5"/><circle class="d" cx="299.5" cy="273.5" r="27"/></svg>Limerence <b>·</b> <span>Справочник</span></a>
+  <div class="hc-search">
+    <input id="hcQ" type="search" placeholder="Поиск: память, /undo, промокод…" autocomplete="off" enterkeyhint="search" aria-label="Поиск по справочнику">
+    <div class="hc-results" id="hcRes" aria-live="polite"></div>
+  </div>
+  <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Сменить тему"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg></button>
+  <a class="hc-site" href="../index.html">На сайт</a>
+</header>
+<div class="hc-backdrop" id="hcBackdrop"></div>
+<div class="hc-layout">
+<nav class="hc-tree" id="hcTree" aria-label="Разделы справочника">
+<details><summary>🚀 Начало</summary>
+<a href="pervyy-zapusk.html">Первый запуск</a>
+<a href="gruppa-i-temy.html">Группа и Темы</a>
+<a href="gde-vyzyvat-komandy.html">Где вызывать команды: личка, группа, Тема</a>
+<a href="api-klyuch.html">Подключить свой API-ключ (/api)</a>
+<a href="vybor-modeli.html">Выбрать модель и проверить её (/current)</a>
+<a href="klyuch-igry-i-pamyati.html">Ключ игры и ключ памяти</a>
+</details>
+<details><summary>🎭 Игра</summary>
+<div class="g">Управление ходом</div>
+<a href="upravlenie-istoriey.html">Управление историей: что выбрать</a>
+<a href="eshche-variant.html">Ещё вариант ответа</a>
+<a href="undo.html">Отменить ход (/undo)</a>
+<a href="rewrite.html">Переписать сообщение (/rewrite)</a>
+<a href="fork.html">Ответвить сюжет (/fork)</a>
+<a href="clear.html">Начать сюжет заново (/clear)</a>
+<a href="korzina.html">Корзина и восстановление (/restore, /trash)</a>
+<a href="stop.html">Остановить ответ (/stop)</a>
+<div class="g">Сцена и разговор</div>
+<a href="ooc.html">Разговор вне роли (OOC)</a>
+<a href="scena.html">Сцена (/scene)</a>
+<a href="izobrazheniya-v-scene.html">Изображения в сцене</a>
+<a href="den-i-data.html">Игровой день и дата (/day)</a>
+<a href="personazh-pishet-pervym.html">Персонаж пишет первым</a>
+<a href="eksport.html">Экспорт истории (/export)</a>
+</details>
+<details><summary>🧠 Память и лор</summary>
+<div class="g">Память</div>
+<a href="kak-ustroena-pamyat.html">Как устроена память</a>
+<a href="ispravit-pamyat.html">Исправить память («Поправить историю»)</a>
+<a href="chto-kuda.html">Память, промпт, лор и карточка — что куда</a>
+<a href="obem-pamyati.html">Состояние и объём памяти (/storage)</a>
+<a href="udalit-temu.html">Очистить историю или удалить Тему</a>
+<div class="g">Лор</div>
+<a href="lor.html">Лор: что это и когда он лучше промпта (/lore)</a>
+<a href="lor-kartochki-i-klyuchi.html">Записи лора и ключи</a>
+<a href="lor-znachimost.html">Значимость и «Добавлять всегда»</a>
+<a href="lor-sekrety.html">Секреты и границы знаний персонажей</a>
+<a href="lor-ne-srabotal.html">Почему запись лора не сработала</a>
+<a href="lor-struktura.html">Хороший lorebook: структура</a>
+<a href="lor-fayly.html">Лор-файлы и большие .txt/.md</a>
+<a href="lor-import-world-book.html">Импорт World Book и Character Book</a>
+<a href="lor-eksport-udalenie.html">Экспорт и удаление лора</a>
+<div class="g">Персонажи</div>
+<a href="geroy-mir-ty.html">Герой, мир и вы: карточка, лор и персона</a>
+<a href="katalog-geroev.html">Каталог героев (/catalog)</a>
+<a href="kartochka-personazha.html">Карточка героя: что это</a>
+<a href="import-kartochki.html">Импорт готовой карточки (/import)</a>
+<a href="privetstvie.html">Первое сообщение и приветствия</a>
+<a href="svoya-kartochka.html">Своя карточка (/newcard)</a>
+<a href="moi-kartochki.html">Мои карточки героев и смена героя (/cards)</a>
+<a href="persona-igroka.html">Вы в истории: персона игрока (/profile)</a>
+</details>
+<details><summary>⚙️ Настройки</summary>
+<div class="g">Основные</div>
+<a href="nastroyki.html">Настройки истории: обзор (/settings)</a>
+<a href="rezhim-deepseek.html">Режим DeepSeek</a>
+<a href="model-igry.html">Модель игры</a>
+<a href="dlina-otveta.html">Длина ответа</a>
+<a href="prompt.html">Промпт истории</a>
+<a href="prompt-kak-pisat.html">Как писать промпт</a>
+<a href="prompt-shablon.html">Шаблон и пример промпта</a>
+<a href="zametka-avtora.html">Заметка автора</a>
+<div class="g">Генерация</div>
+<a href="generaciya.html">Генерация: обзор</a>
+<a href="temperature.html">Temperature</a>
+<a href="pamyat-dialoga.html">Память диалога</a>
+<a href="top-p-top-k.html">Top P и Top K</a>
+<a href="shtrafy-povtorov.html">Presence и Frequency Penalty</a>
+<a href="kap-kanona.html">Кап канона</a>
+<a href="prefill.html">Префилл</a>
+<a href="anti-klishe.html">Анти-клише стиль</a>
+<div class="g">Отыгрыш DeepSeek</div>
+<a href="zhanry-otkrovennost.html">Жанры и откровенность</a>
+<a href="temp-razvitiya.html">Темп развития</a>
+<a href="kto-vedet-scenu.html">Кто ведёт сцену и второстепенные персонажи</a>
+<a href="harakter-dark.html">Несмягчаемый характер и дарк-режим</a>
+<div class="g">Вид и Тема</div>
+<a href="shapka-sceny.html">Шапка сцены</a>
+<a href="stat-panel.html">Стат-панель</a>
+<a href="striming-oformlenie.html">Стриминг и оформление ответа</a>
+<a href="regex.html">Regex-скрипты (/regex)</a>
+<a href="imya-i-moi-temy.html">Имя Темы и «Мои темы»</a>
+<a href="uvedomleniya-o-sboyah.html">Уведомления о сбоях</a>
+<div class="g">Пресеты</div>
+<a href="presety.html">Пресеты: что это (/preset)</a>
+<a href="preset-ustroystvo.html">Внутри пресета: Prompt Order, takeover, блоки</a>
+<a href="preset-semplery.html">Сэмплеры и контекст пресета</a>
+<a href="preset-regex-makrosy.html">Regex и макросы в пресете</a>
+<a href="preset-import.html">Импорт, включение и хранение пресета</a>
+<a href="preset-sovmestimost.html">Пресет, SillyTavern и системы Limerence</a>
+<a href="preset-test.html">Проверить пресет и что делать, если стало хуже</a>
+</details>
+<details><summary>🗂 Кабинет</summary>
+<a href="kabinet.html">Кабинет: как открыть и что внутри</a>
+<a href="kabinet-persony-kartochki.html">Персоны, карточки и лор в Кабинете</a>
+<a href="kabinet-i-bot.html">Кабинет и бот: что где (/app)</a>
+<a href="kabinet-sohranennye-statistika.html">Сохранённые ответы и статистика</a>
+</details>
+<details><summary>💎 Тарифы</summary>
+<a href="probnyy-period.html">Пробный период</a>
+<a href="premium.html">Premium (/premium)</a>
+<a href="tarif-deepseek.html">DeepSeek: пробный и платный</a>
+<a href="kakuyu-shemu.html">Какую схему выбрать</a>
+<a href="oplata.html">Оплата и продление</a>
+<a href="promokody.html">Промокоды (/promo)</a>
+<a href="hranilishche.html">Дополнительное хранилище памяти</a>
+<a href="status-podpiski.html">Где смотреть подписку (/stats)</a>
+</details>
+<details><summary>🛟 Помощь</summary>
+<div class="g">Если что-то не так</div>
+<a href="pomoshch.html">Если Limerence работает неправильно</a>
+<a href="support-ili-diag.html">/support или /diag</a>
+<a href="bag-report.html">Как оформить баг-репорт</a>
+<a href="posle-otpravki.html">После отправки репорта</a>
+<a href="chastye-problemy.html">Частые проблемы</a>
+<div class="g">Правила</div>
+<a href="moderaciya.html">Как работает модерация</a>
+<a href="preduprezhdeniya.html">Предупреждения и блокировки</a>
+<a href="otkaz-modeli.html">Отказ модели или блокировка Limerence</a>
+<a href="izobrazheniya.html">Проверка изображений и PNG-карточек</a>
+<a href="apellyaciya.html">Апелляция (/appeal)</a>
+<div class="g">Данные</div>
+<a href="dannye.html">Какие данные хранятся</a>
+<a href="shifrovanie.html">API-ключи и шифрование</a>
+<a href="chto-vidit-model.html">Что отправляется модели</a>
+<a href="forget-me.html">Удалить аккаунт (/forget_me)</a>
+<a href="dokumenty.html">Юридические документы</a>
+</details>
+<details open><summary>📖 Справочник</summary>
+<a href="komandy.html">Все команды</a>
+<a href="metki.html" class="cur" aria-current="page">Метки</a>
+<a href="glossariy.html">Глоссарий: основные термины</a>
+<a href="glossariy-generaciya.html">Глоссарий: генерация, история, поддержка</a>
+</details>
+</nav>
+<main class="hc-main">
+<p class="hc-crumbs"><a href="index.html">Справочник</a> › <a href="razdel-spravochnik.html">📖 Справочник</a></p>
+<div data-pagefind-body data-pagefind-meta="section:Справочник">
+<h1 data-pagefind-meta="title">Метки</h1>
+<details class="hc-toc"><summary>На этой странице · 9</summary><ol><li><a href="#chto-takoe-metki">Что такое метки</a></li><li><a href="#gde-rabotayut-metki">Где работают метки</a></li><li><a href="#geroi-i-tema">Герои и Тема</a></li><li><a href="#scena-i-igrovoe-vremya">Сцена и игровое время</a></li><li><a href="#nastoyaschee-i-igrovoe-vremya">Настоящее время и игровое время — не путайте</a></li><li><a href="#istoriya-pamyat-i-lor">История, память и лор</a></li><li><a href="#usloviya-sluchaynost-i-peremennye">Условия, случайность, комментарии и переменные</a></li><li><a href="#chto-otklyucheno">Что отключено</a></li><li><a href="#chitayte-takzhe">Читайте также</a></li></ol></details>
+<div class="hc-doc"><h2 id="chto-takoe-metki">Что такое метки</h2>
+<p>Метки (макросы) — это короткие подстановки в двойных фигурных скобках, например <code>{{user}}</code> или <code>{{location}}</code>. Прямо перед отправкой запроса модели Limerence автоматически заменяет их на актуальные данные этой истории.</p>
+<ul>
+<li><strong>Регистр букв не важен:</strong> <code>{{location}}</code>, <code>{{Location}}</code> и <code>{{LOCATION}}</code> работают одинаково.</li>
+<li><strong>Нет данных — подставляется пустота.</strong> Если в истории ещё не задано место действия или календарная дата, метка просто исчезнет и не оставит в тексте мусора. Исключение одно: <code>{{char}}</code> без привязанной карточки персонажа остаётся как есть.</li>
+<li><strong>Экранирование:</strong> если нужно передать модели именно фигурные скобки, поставьте перед ними обратный слэш (<code>\{</code> и <code>\}</code>).</li>
+</ul>
+<hr />
+<h2 id="gde-rabotayut-metki">Где работают метки</h2>
+<p>Метки раскрываются во всех текстах, которые вы настраиваете для истории:</p>
+<ul>
+<li>системный <a href="prompt.html">промпт</a> Темы;</li>
+<li><a href="zametka-avtora.html">Заметка автора</a>;</li>
+<li>записи <a href="lor.html">лора</a>;</li>
+<li>поля <a href="kartochka-personazha.html">карточки персонажа</a> (описание, характер, сценарий, приветствие и др.);</li>
+<li>блоки <a href="preset-regex-makrosy.html">генерационного пресета</a>.</li>
+</ul>
+<p><strong>Где метки не раскрываются:</strong> в блоках памяти (факты, синопсис, состояние сцены) и в ваших обычных сообщениях в чате.</p>
+<hr />
+<h2 id="geroi-i-tema">Герои и Тема</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Метка</th>
+<th>Что подставляет</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{{user}}</code></td>
+<td>Имя вашего персонажа из <a href="persona-igroka.html">персоны</a> (если не задано — «собеседница»)</td>
+</tr>
+<tr>
+<td><code>{{char}}</code></td>
+<td>Имя персонажа из привязанной <a href="kartochka-personazha.html">карточки</a>; без карточки остаётся <code>{{char}}</code></td>
+</tr>
+<tr>
+<td><code>{{topic}}</code></td>
+<td>Название текущей Темы (если Тема называется «Новая сессия» — пусто)</td>
+</tr>
+<tr>
+<td><code>{{user_age}}</code></td>
+<td>Возраст вашего персонажа из подтверждённого канона истории</td>
+</tr>
+<tr>
+<td><code>{{char_age}}</code></td>
+<td>Возраст персонажа из карточки по канону истории</td>
+</tr>
+<tr>
+<td><code>{{age::Имя}}</code></td>
+<td>Возраст любого персонажа по имени из канона истории (например, <code>{{age::Марк}}</code>)</td>
+</tr>
+<tr>
+<td><code>{{narration}}</code></td>
+<td>Лицо повествования из настроек Темы (например, «1-е лицо (я)», «2-е лицо (ты)», «как в карточке»)</td>
+</tr>
+<tr>
+<td><code>{{persona}}</code></td>
+<td>Полный текст вашей персоны</td>
+</tr>
+<tr>
+<td><code>{{description}}</code>, <code>{{personality}}</code>, <code>{{scenario}}</code>, <code>{{greeting}}</code></td>
+<td>Соответствующие поля привязанной карточки персонажа (удобно в пресетах; <code>{{greeting::1}}</code> — первое альтернативное приветствие)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Если возраст персонажа не записан в каноне истории, метки <code>{{user_age}}</code>, <code>{{char_age}}</code> и <code>{{age::Имя}}</code> остаются пустыми.</p>
+<hr />
+<h2 id="scena-i-igrovoe-vremya">Сцена и игровое время</h2>
+<p>Эти метки берут данные из <a href="den-i-data.html">счётчика дней <code>/day</code></a> и текущего состояния <a href="scena.html">сцены</a>.</p>
+<h3 id="igrovoy-kalendar-i-vremya-sutok">Игровой календарь и время суток</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Метка</th>
+<th>Что подставляет</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{{story_day}}</code></td>
+<td>Номер игрового дня (например, <code>12</code>)</td>
+</tr>
+<tr>
+<td><code>{{days_since_start}}</code></td>
+<td>Сколько игровых дней прошло с начала истории (<code>0</code> в первый день)</td>
+</tr>
+<tr>
+<td><code>{{game_date}}</code></td>
+<td>Игровая календарная дата в формате <code>ДД.ММ.ГГГГ</code> (если в <code>/day</code> задана дата)</td>
+</tr>
+<tr>
+<td><code>{{game_weekday}}</code></td>
+<td>Игровой день недели по-русски (например, <code>среда</code>)</td>
+</tr>
+<tr>
+<td><code>{{game_month}}</code></td>
+<td>Игровой месяц по-русски (например, <code>декабрь</code>)</td>
+</tr>
+<tr>
+<td><code>{{game_year}}</code></td>
+<td>Игровой год (например, <code>2026</code>)</td>
+</tr>
+<tr>
+<td><code>{{season}}</code></td>
+<td>Время года по игровой дате (<code>зима</code>, <code>весна</code>, <code>лето</code>, <code>осень</code>)</td>
+</tr>
+<tr>
+<td><code>{{time_of_day}}</code></td>
+<td>Время суток в сцене (<code>утро</code>, <code>день</code>, <code>вечер</code>, <code>ночь</code>)</td>
+</tr>
+<tr>
+<td><code>{{day_time}}</code></td>
+<td>Игровой день и время суток вместе (например, <code>день 12, вечер</code>)</td>
+</tr>
+<tr>
+<td><code>{{is_morning}}</code>, <code>{{is_day}}</code>, <code>{{is_evening}}</code>, <code>{{is_night}}</code></td>
+<td>Короткие флаги для условий <code>{{if}}</code>: отдают <code>1</code>, если сейчас нужное время суток, иначе пусто</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="detali-tekuschey-sceny">Детали текущей сцены</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Метка</th>
+<th>Что подставляет</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{{location}}</code></td>
+<td>Текущее место действия</td>
+</tr>
+<tr>
+<td><code>{{clothing}}</code></td>
+<td>Одежда в сцене</td>
+</tr>
+<tr>
+<td><code>{{scene_people}}</code></td>
+<td>Кто сейчас присутствует в сцене, через запятую</td>
+</tr>
+<tr>
+<td><code>{{scene_count}}</code></td>
+<td>Сколько персонажей сейчас в сцене (если никого — пусто)</td>
+</tr>
+<tr>
+<td><code>{{mood}}</code></td>
+<td>Настроение и атмосфера сцены (до 200 символов)</td>
+</tr>
+<tr>
+<td><code>{{items}}</code></td>
+<td>Важные предметы в сцене</td>
+</tr>
+<tr>
+<td><code>{{scene_notes}}</code></td>
+<td>Короткие заметки сцены</td>
+</tr>
+<tr>
+<td><code>{{logistics}}</code></td>
+<td>Расположение и перемещения в сцене (заполняется, если этот блок включён)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="nastoyaschee-i-igrovoe-vremya">Настоящее время и игровое время — не путайте</h2>
+<p>Метки <code>{{date}}</code>, <code>{{time}}</code>, <code>{{weekday}}</code>, <code>{{isodate}}</code>, <code>{{isotime}}</code> и <code>{{datetimeformat::...}}</code> пришли из SillyTavern и показывают <strong>настоящее время сервера (UTC)</strong>, а не дату внутри вашей истории.</p>
+<ul>
+<li><code>{{date}}</code> — реальная дата на сервере по-английски (например, <code>December 2, 2026</code>);</li>
+<li><code>{{time}}</code> — реальное время по UTC в формате <code>ЧЧ:ММ</code> (можно указать сдвиг: <code>{{time::UTC+3}}</code>);</li>
+<li><code>{{weekday}}</code> — реальный день недели по-английски (<code>Wednesday</code>);</li>
+<li><code>{{isodate}}</code> и <code>{{isotime}}</code> — реальные дата и время в формате <code>YYYY-MM-DD</code> и <code>HH:mm</code>.</li>
+</ul>
+<p>Если вам нужно время <strong>внутри истории</strong>, используйте игровые метки: <code>{{game_date}}</code>, <code>{{game_weekday}}</code>, <code>{{story_day}}</code>, <code>{{time_of_day}}</code>, <code>{{season}}</code>, <code>{{game_month}}</code>, <code>{{game_year}}</code>, <code>{{day_time}}</code>.</p>
+<h3 id="pauza-s-proshlogo-soobscheniya">Пауза с прошлого сообщения</h3>
+<p>Если вы хотите, чтобы персонаж или пресет знал, сколько реального времени прошло с вашей предыдущей реплики:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Метка</th>
+<th>Что подставляет</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{{idle_ru}}</code></td>
+<td>Пауза по-русски (<code>только что</code>, <code>5 минут</code>, <code>3 часа</code>, <code>вчера</code>, <code>2 дня</code>)</td>
+</tr>
+<tr>
+<td><code>{{idle_hours}}</code></td>
+<td>Число полных часов с прошлой реплики</td>
+</tr>
+<tr>
+<td><code>{{idleDuration}}</code></td>
+<td>То же по-английски (для совместимости с пресетами SillyTavern)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="istoriya-pamyat-i-lor">История, память и лор</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Метка</th>
+<th>Что подставляет</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{{turn}}</code></td>
+<td>Номер текущего игрового хода</td>
+</tr>
+<tr>
+<td><code>{{chapters}}</code></td>
+<td>Сколько глав истории уже свёрнуто в архив</td>
+</tr>
+<tr>
+<td><code>{{summary}}</code></td>
+<td>Текущий синопсис истории</td>
+</tr>
+<tr>
+<td><code>{{authorsNote}}</code></td>
+<td>Текст <a href="zametka-avtora.html">Заметки автора</a></td>
+</tr>
+<tr>
+<td><code>{{last_promise}}</code></td>
+<td>Первое активное обещание из памяти (если есть)</td>
+</tr>
+<tr>
+<td><code>{{lore_active}}</code></td>
+<td>Названия карточек <a href="lor.html">лора</a>, которые сработали на этом ходу</td>
+</tr>
+<tr>
+<td><code>{{input}}</code></td>
+<td>Текст вашей текущей реплики</td>
+</tr>
+<tr>
+<td><code>{{lastMessage}}</code>, <code>{{lastUserMessage}}</code>, <code>{{lastCharMessage}}</code></td>
+<td>Последнее сообщение в истории (любое, ваше или персонажа)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="usloviya-sluchaynost-i-peremennye">Условия, случайность, комментарии и переменные</h2>
+<h3 id="usloviya-if">Условия <code>{{if}}</code></h3>
+<p>Позволяют добавлять текст только тогда, когда метка не пуста (значения <code>""</code>, <code>0</code>, <code>false</code> и <code>off</code> считаются ложью):</p>
+<blockquote>
+<p><code>{{if {{is_night}}}}На улице темно, говори тише.{{else}}Сейчас светлое время суток.{{/if}}</code></p>
+</blockquote>
+<p>Поддерживается отрицание <code>!</code>:</p>
+<blockquote>
+<p><code>{{if !{{scene_count}}}}Персонаж сейчас один.{{/if}}</code></p>
+</blockquote>
+<h3 id="sluchaynyy-vybor-i-kubiki">Случайный выбор и кубики</h3>
+<ul>
+<li><code>{{random::дождь::туман::ветер}}</code> — выбирает случайный вариант на каждом ходу заново.</li>
+<li><code>{{pick::дождь::туман::ветер}}</code> — выбирает один вариант и держит его стабильным для этой Темы.</li>
+<li><code>{{roll::1d20}}</code> или <code>{{roll::2d6+3}}</code> — бросок кубиков.</li>
+</ul>
+<h3 id="kommentarii-i-oformlenie">Комментарии и оформление</h3>
+<ul>
+<li><code>{{// заметка для себя}}</code> — комментарий: модель его не увидит.</li>
+<li><code>{{upper::текст}}</code>, <code>{{lower::текст}}</code>, <code>{{trim}}</code>, <code>{{newline}}</code>, <code>{{space}}</code> — служебные правки регистра и пробелов.</li>
+</ul>
+<h3 id="peremennye-preseta">Переменные пресета</h3>
+<p>Пресеты могут сохранять и читать собственные переменные через <code>{{setvar::имя::значение}}</code>, <code>{{getvar::имя}}</code>, <code>{{addvar::имя::значение}}</code>, <code>{{incvar::имя}}</code>, <code>{{decvar::имя}}</code>, <code>{{hasvar::имя}}</code>, <code>{{deletevar::имя}}</code>, а также их глобальные аналоги (<code>setglobalvar</code>, <code>getglobalvar</code> и др.).</p>
+<hr />
+<h2 id="chto-otklyucheno">Что отключено</h2>
+<p>Метки <code>{{model}}</code>, <code>{{maxContext}}</code>, <code>{{maxResponse}}</code> и <code>{{maxPrompt}}</code> в Limerence отключены. Они распознаются (не попадают в текст сырыми скобками), но всегда подставляют пустоту.</p>
+<hr />
+<h2 id="chitayte-takzhe">Читайте также</h2>
+<ul>
+<li><a href="prompt.html">Промпт</a></li>
+<li><a href="zametka-avtora.html">Заметка автора</a></li>
+<li><a href="den-i-data.html">Игровой день и дата (/day)</a></li>
+<li><a href="preset-regex-makrosy.html">Regex и макросы в пресете</a></li>
+</ul></div>
+</div>
+<div class="hc-see"><h2>См. также</h2><ul><li><a href="prompt.html">Промпт истории</a></li><li><a href="zametka-avtora.html">Заметка автора</a></li><li><a href="lor.html">Лор: что это и когда он лучше промпта (/lore)</a></li><li><a href="kartochka-personazha.html">Карточка героя: что это</a></li><li><a href="preset-regex-makrosy.html">Regex и макросы в пресете</a></li><li><a href="persona-igroka.html">Вы в истории: персона игрока (/profile)</a></li><li><a href="den-i-data.html">Игровой день и дата (/day)</a></li><li><a href="scena.html">Сцена (/scene)</a></li></ul></div>
+<div class="hc-pn"><a href="komandy.html"><small>← Назад</small>Все команды</a><a class="n" href="glossariy.html"><small>Дальше →</small>Глоссарий: основные термины</a></div>
+</main>
+</div>
+<footer class="sitefoot">
+ <div class="ft">
+  <div>
+   <a class="brand" href="../index.html"><svg viewBox="0 0 356 301" aria-hidden="true"><polygon class="h" points="56,.5 96,.5 178,82.5 260,.5 300,.5 356,56.5 356,122 178,300 0,122 0,56.5"/><circle class="d" cx="299.5" cy="273.5" r="27"/></svg>Limerence</a>
+   <p>Инструмент для ролевых историй в Telegram. Только для совершеннолетних, 18+.</p>
+  </div>
+  <div><h4>Продукт</h4><ul>
+   <li><a href="https://t.me/Limerence_Stories_bot" target="_blank" rel="noopener">Открыть бота ↗</a></li>
+   <li><a href="../index.html#tarify">Тарифы</a></li>
+   <li><a href="../pay.html">Оплата</a></li>
+   <li><a href="../help/">Справка</a></li>
+   <li><a href="../roadmap.html">Дорожная карта</a></li>
+  </ul></div>
+  <div><h4>Проект</h4><ul>
+   <li><a href="../about.html">О проекте</a></li>
+   <li><a href="../donate.html">Поддержать</a></li>
+   <li><a href="https://t.me/Limerence_Stories" target="_blank" rel="noopener">Сообщество ↗</a></li>
+  </ul></div>
+  <div><h4>Документы</h4><ul>
+   <li><a href="../legal/">Все документы</a></li>
+   <li><a href="../legal/tos.html">Условия использования</a></li>
+   <li><a href="../legal/privacy.html">Конфиденциальность</a></li>
+   <li><a href="../legal/offer.html">Оферта</a></li>
+  </ul></div>
+ </div>
+ <div class="fend">© Limerence · 18+</div>
+</footer>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/help.js" defer></script>
+</body>
+</html>
