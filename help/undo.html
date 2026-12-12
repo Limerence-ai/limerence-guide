@@ -172,7 +172,8 @@
 <details class="hc-toc"><summary>На этой странице · 4</summary><ol><li><a href="#otmenit-posledniy-hod">Отменить последний ход</a></li><li><a href="#otmenit-neskolko-poslednih-hodov">Отменить несколько последних ходов</a></li><li><a href="#chto-proishodit-s-pamyatyu-posle-undo">Что происходит с памятью после Undo</a></li><li><a href="#bolshoy-undo-poprosit-podtverzhdenie">Большой Undo попросит подтверждение</a></li></ol></details>
 <div class="hc-doc"><span id="undo"></span><h2 id="otmenit-posledniy-hod">Отменить последний ход</h2>
 <p>Если проблема уже не только в последнем ответе модели и вы хотите убрать весь последний обмен, используйте Undo.</p>
-<p>Под последним ответом: <strong>«⋯»</strong> → <strong>«↩️ Undo»</strong>, или отправьте <code>/undo</code>.</p>
+<p>Под последним ответом: <strong>«⋯»</strong> → <strong>«↩️ Отменить»</strong>, или отправьте <code>/undo</code>.</p>
+<p>После нажатия <strong>«↩️ Отменить»</strong> бот спросит подтверждение и покажет кнопки <strong>«✅ Да, отменить»</strong> и <strong>«✕ Отмена»</strong>. Первая удалит последний обмен, вторая вернёт прежние кнопки без удаления.</p>
 <p>Один обмен — это ваше сообщение плюс ответ модели на него.</p>
 <p>После Undo этот обмен удаляется из текущей истории, а связанное с ним состояние истории откатывается.</p>
 <hr />
@@ -233,6 +234,7 @@
  <div class="fend">© Limerence · 18+</div>
 </footer>
 <script src="../assets/site.js" defer></script>
+<script src="../assets/acq.js" defer></script>
 <script src="../assets/help.js" defer></script>
 </body>
 </html>
